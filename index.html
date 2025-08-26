@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10">
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-6">SOP Creator</h1>
+        
+        <!-- Form for SOP details -->
+        <div id="form-container" class="space-y-6">
+            <!-- Document Information -->
+            <div class="p-4 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Document Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="docId" class="block text-sm font-medium text-gray-700">Document ID</label>
+                        <input type="text" id="docId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                    <div>
+                        <label for="version" class="block text-sm font-medium text-gray-700">Version</label>
+                        <input type="text" id="version" value="1.0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                    <div>
+                        <label for="effectiveDate" class="block text-sm font-medium text-gray-700">Effective Date</label>
+                        <input type="date" id="effectiveDate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                    <div>
+                        <label for="reviewDate" class="block text-sm font-medium text-gray-700">Review Date</label>
+                        <input type="date" id="reviewDate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                    <div>
+                        <label for="author" class="block text-sm font-medium text-gray-700">Author</label>
+                        <input type="text" id="author" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                    <div>
+                        <label for="approvedBy" class="block text-sm font-medium text-gray-700">Approved By</label>
+                        <input type="text" id="approvedBy" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div class="p-4 bg-gray-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Content</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="purpose" class="block text-sm font-medium text-gray-700">1.0 Purpose</label>
+                        <textarea id="purpose" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"></textarea>
+                    </div>
+                    <div>
+                        <label for="scope" class="block text-sm font-medium text-gray-700">2.0 Scope</label>
+                        <textarea id="scope" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"></textarea>
+                    </div>
+                    <div>
+                        <label for="responsibilities" class="block text-sm font-medium text-gray-700">3.0 Responsibilities (One per line)</label>
+                        <textarea id="responsibilities" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"></textarea>
+                    </div>
+                    <div>
+                        <label for="procedure" class="block text-sm font-medium text-gray-700">4.0 Procedure (One numbered step per line)</label>
+                        <textarea id="procedure" rows="6" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate and Copy Buttons -->
+        <div class="mt-6 flex justify-center space-x-4">
+            <button id="generateBtn" class="px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform duration-200 transform hover:scale-105">
+                Generate SOP
+            </button>
+            <button id="copyBtn" class="px-6 py-3 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform duration-200 transform hover:scale-105 hidden">
+                Copy to Clipboard
+            </button>
+        </div>
+
+        <!-- Output Display -->
+        <div id="output-container" class="mt-8 hidden">
+            <h2 class="text-xl font-semibold text-gray-700 mb-2">Generated SOP</h2>
+            <div id="outputMessage" class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-4 rounded" role="alert" style="display: none;">
+                <p>SOP copied to clipboard!</p>
+            </div>
+            <textarea id="sopOutput" rows="20" readonly class="w-full p-4 border border-gray-300 rounded-md bg-gray-100 text-sm font-mono"></textarea>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', generateSOP);
+        document.getElementById('copyBtn').addEventListener('click', copySOP);
+
+        // Hide the copy button and message when the user starts typing again
+        document.querySelectorAll('input, textarea').forEach(element => {
+            element.addEventListener('input', () => {
+                document.getElementById('copyBtn').classList.add('hidden');
+                document.getElementById('output-container').classList.add('hidden');
+                document.getElementById('outputMessage').style.display = 'none';
+            });
+        });
+
+        function generateSOP() {
+            // Get values from input fields
+            const docId = document.getElementById('docId').value || '[Document ID]';
+            const version = document.getElementById('version').value || '1.0';
+            const effectiveDate = document.getElementById('effectiveDate').value || '[Date]';
+            const reviewDate = document.getElementById('reviewDate').value || '[Date]';
+            const author = document.getElementById('author').value || '[Author]';
+            const approvedBy = document.getElementById('approvedBy').value || '[Approver]';
+            const purpose = document.getElementById('purpose').value || '[Purpose]';
+            const scope = document.getElementById('scope').value || '[Scope]';
+            const responsibilities = document.getElementById('responsibilities').value.split('\n').filter(Boolean).map(item => `* ${item.trim()}`).join('\n') || '* [Responsibilities]';
+            const procedure = document.getElementById('procedure').value.split('\n').filter(Boolean).map((step, index) => `${index + 1}. ${step.trim()}`).join('\n') || '1. [Procedure Steps]';
+
+            // Construct the Markdown string
+            const sopMarkdown = `# Standard Operating Procedure
+
+* **Document ID:** ${docId}
+* **Version:** ${version}
+* **Effective Date:** ${effectiveDate}
+* **Review Date:** ${reviewDate}
+* **Author:** ${author}
+* **Approved By:** ${approvedBy}
+
+## 1.0 Purpose
+${purpose}
+
+## 2.0 Scope
+${scope}
+
+## 3.0 Responsibilities
+${responsibilities}
+
+## 4.0 Procedure
+${procedure}
+`;
+
+            // Display the output and show the copy button
+            const outputElement = document.getElementById('sopOutput');
+            outputElement.value = sopMarkdown;
+            document.getElementById('output-container').classList.remove('hidden');
+            document.getElementById('copyBtn').classList.remove('hidden');
+        }
+
+        function copySOP() {
+            const outputElement = document.getElementById('sopOutput');
+            outputElement.select();
+            outputElement.setSelectionRange(0, 99999); // For mobile devices
+            try {
+                document.execCommand('copy');
+                document.getElementById('outputMessage').style.display = 'block';
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+        }
+    </script>
+</body>
+</html>
